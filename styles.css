@@ -188,11 +188,17 @@ textarea {
 #go, #results button { width: auto; }
 #problem { color: #c62f2f; font-weight: 600; }
 #problem:empty { display: none; }
-main a:not([class]) { color: var(--acc); }
+:where(main a:not([class])) { color: var(--acc); }   /* :where lets other link styles win */
 code { overflow-wrap: anywhere; user-select: all; }
 .scroll { overflow-x: auto; }
 .data th { width: auto; }
 .data th:not(:first-child), .data td:not(:first-child) { text-align: right; }
+
+/* ---------- Homepage title and GitHub icon ---------- */
+.title { display: flex; align-items: center; gap: .75rem; }
+.title a { display: inline-flex; color: var(--ink); }
+.title a:hover, .title a:focus-visible { color: var(--acc); }
+.title svg { width: 1.6rem; height: 1.6rem; fill: currentColor; }
 
 /* ---------- Project and tool cards ---------- */
 .projects {
