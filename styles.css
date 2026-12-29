@@ -172,6 +172,28 @@ th, td {
 }
 th { width: 35%; font-weight: 600; background: var(--bg); }
 
+/* ---------- Text boxes, links and result tables ---------- */
+textarea {
+  width: 100%;
+  height: 5rem;
+  margin: .2rem 0 .6rem;
+  padding: .4rem .5rem;
+  font: .8rem monospace;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  resize: vertical;
+}
+#go, #results button { width: auto; }
+#problem { color: #c62f2f; font-weight: 600; }
+#problem:empty { display: none; }
+main a:not([class]) { color: var(--acc); }
+code { overflow-wrap: anywhere; user-select: all; }
+.scroll { overflow-x: auto; }
+.data th { width: auto; }
+.data th:not(:first-child), .data td:not(:first-child) { text-align: right; }
+
 /* ---------- Project and tool cards ---------- */
 .projects {
   display: grid;

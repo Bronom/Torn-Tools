@@ -11,6 +11,10 @@ This is an unofficial project, not affiliated with Torn.
 | `index.html` | Homepage: lists the tools and other projects |
 | `budget.html` | Torn Budget Calculator |
 | `styles.css` | Styles shared by every page |
+| `common.js` | JavaScript helpers any tool can use |
+| `budget.js` | JavaScript of the calculator |
+| `merger.html` | Christmas Town Finds Merger |
+| `merger.js` | JavaScript of the merger |
 
 Keep these names. The pages link to each other with them.
 
@@ -52,6 +56,12 @@ An outcome line is unit price × quantity, on its recurrence.
 - **Count** checkbox: leaves a line out of the totals without deleting it.
 - **Reset tab**: click twice to clear the open tab. There is no undo.
 
+## Christmas Town Finds Merger
+
+Paste one finds string, or two to merge and compare them. The page shows each item with its value, a summary and the merged JSON.
+
+The finds and prices come from the [Christmas Town Helper script](https://www.torn.com/forums.php#/p=threads&f=67&t=16201589&b=0&a=0) by Hardy [2131687]. Item prices are downloaded from the same Google Apps Script address the helper uses, and kept for 4 hours. If that fails, paste the contents of `ct.json` under **Item prices**. No API key is needed.
+
 ## Torn API key
 
 The key is optional. It fills in your work stats and the list of companies and positions on the Train goal tab. You can type the numbers by hand instead.
@@ -69,7 +79,7 @@ Click **Forget key** to remove the key, especially on a shared computer.
 
 ## Run it on your computer
 
-Download `index.html`, `budget.html` and `styles.css` into the same folder and open `index.html` in a browser.
+Download all the `.html`, `.js` and `.css` files into the same folder and open `index.html` in a browser.
 
 ## Publish it
 
@@ -89,7 +99,7 @@ A published site can be opened by anyone who has its address, even when the repo
 
 ## Add a tool
 
-1. Put the new `.html` file next to `index.html`, with `<link rel="stylesheet" href="styles.css">` in its `<head>`.
+1. Put the new `.html` file next to `index.html`, with `<link rel="stylesheet" href="styles.css">` in its `<head>`. To use the shared helpers, add `<script src="common.js"></script>` before the tool's own script.
 2. In `index.html`, under **Tools**, copy an `<li>…</li>` block and change the name, description and `href`.
 
 ## Add a project
@@ -107,8 +117,8 @@ The goal is to make tool for my personnal use without spending absurd amount of 
 
 | | |
 |---|---|
-| GitHub username | `YOUR_GITHUB_USERNAME` |
-| Torn name | `YOUR_TORN_NAME` |
+| GitHub username | `Bronom` |
+| Torn name | `Bronom [3845283]` |
 
 ### License
 

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Christmas Town Finds Merger</title>
+  <meta name="search" content="Merge two Christmas Town finds JSON strings and value the items you found in Torn.">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <main>
+    <a class="home" href="index.html">&larr; Home</a>
+    <h1>Christmas Town Finds Merger</h1>
+
+    <section>
+      <h2>How to use it</h2>
+      <ol>
+        <li>Paste your finds string in <b>First JSON</b>.</li>
+        <li>Optional: paste a second string, for example from another device, to merge and compare.</li>
+        <li>Click <b>Show results</b>. Item prices load by themselves.</li>
+      </ol>
+      <details>
+        <summary>How to get your finds JSON</summary>
+        <p>The Christmas Town Helper script must be installed, because it records your finds. Each browser keeps its own list.</p>
+
+        <h3>On a computer (F12)</h3>
+        <ol>
+          <li>Open <a href="https://www.torn.com/christmas_town.php" target="_blank" rel="noopener">Christmas Town</a> in the browser you play in.</li>
+          <li>Press <b>F12</b> (on a Mac, <b>Cmd + Option + I</b>) and open the <b>Console</b> tab.</li>
+          <li>Type this line and press <b>Enter</b>:<br><code>copy(localStorage.getItem('ctHelperFound'))</code></li>
+          <li>Come back to this page and paste into <b>First JSON</b> (<b>Ctrl + V</b>, or <b>Cmd + V</b> on a Mac).</li>
+        </ol>
+        <p>The console shows <code>undefined</code> after step 3. That is normal: your finds are now copied.</p>
+        <p>If you paste the line and the browser blocks it, type <code>allow pasting</code>, press <b>Enter</b>, then paste again. Only run code in the console if you know what it does: this line only copies your finds list.</p>
+
+        <h3>On a phone</h3>
+        <p>Phones have no F12. With the Christmas Town Finds Merger userscript, tap <b>Merge finds</b> on the Christmas Town page, then <b>Copy</b> next to <b>Use this device's finds</b>.</p>
+      </details>
+      <details>
+        <summary>Where do the finds and prices come from?</summary>
+        <p>They are recorded by the <a href="https://www.torn.com/forums.php#/p=threads&amp;f=67&amp;t=16201589&amp;b=0&amp;a=0" target="_blank" rel="noopener">Christmas Town Helper script</a> by Hardy [2131687]. Install it first.</p>
+        <p>
+          <a href="https://github.com/sid-the-sloth1/torn-qol-scripts/raw/refs/heads/main/Christmas%20Town.user.js" target="_blank" rel="noopener">Normal script version</a><br>
+          <a href="https://github.com/sid-the-sloth1/torn-qol-scripts/raw/refs/heads/main/cthelper-pda.user.js" target="_blank" rel="noopener">PDA script version</a>
+        </p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Your finds</h2>
+      <label>First JSON <textarea id="first" spellcheck="false"></textarea></label>
+      <label>Second JSON (optional) <textarea id="second" spellcheck="false"></textarea></label>
+      <p id="pricestatus" role="status"></p>
+      <details id="pricebox">
+        <summary>Item prices (only if they don't load)</summary>
+        <label>Contents of ct.json. They are used instead of the downloaded prices, and saved in this browser.
+          <textarea id="prices" spellcheck="false"></textarea>
+        </label>
+      </details>
+      <p><button id="go">Show results</button></p>
+      <p id="problem" role="alert"></p>
+    </section>
+
+    <div id="results" aria-live="polite"></div>
+
+    <p>This is an unofficial tool, not affiliated with Torn.</p>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="ct-merger.js"></script>
+</body>
+</html>
