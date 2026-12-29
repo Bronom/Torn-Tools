@@ -1,0 +1,227 @@
+/* Shared styles for every page. A new page only needs:
+   <link rel="stylesheet" href="styles.css"> */
+
+/* ---------- Colors (light, then dark) ---------- */
+:root {
+  color-scheme: light;
+  --bg: #f2f4f6;
+  --card: #ffffff;
+  --field: #ffffff;
+  --ink: #14181f;
+  --mute: #434c59;
+  --line: #9aa5b3;
+  --acc: #14663f;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    color-scheme: dark;
+    --bg: #111419;
+    --card: #1d222a;
+    --field: #12161c;
+    --ink: #f2f4f7;
+    --mute: #c0c8d4;
+    --line: #566173;
+    --acc: #62d69c;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #111419;
+  --card: #1d222a;
+  --field: #12161c;
+  --ink: #f2f4f7;
+  --mute: #c0c8d4;
+  --line: #566173;
+  --acc: #62d69c;
+}
+
+/* ---------- Page layout ---------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+main { max-width: 56rem; margin: auto; padding: 1rem; }
+h1 { font-size: 1.5rem; margin: .5rem 0; }
+h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+h3 { font-size: .95rem; margin: .9rem 0 .3rem; }
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+/* ---------- Form controls ---------- */
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: .8rem;
+  color: var(--mute);
+}
+input, select, button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: .4rem .5rem;
+  min-width: 0;
+  width: 100%;
+}
+button, summary, .count, .item input[type=checkbox] { cursor: pointer; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: .6rem;
+  align-items: end;
+}
+.line {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .6rem;
+  align-items: end;
+}
+
+/* ---------- Home button ---------- */
+.home {
+  display: inline-block;
+  padding: .3rem .9rem;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  text-decoration: none;
+}
+.home:hover, .home:focus-visible { border-color: var(--acc); color: var(--acc); }
+
+/* ---------- Tabs and reset button ---------- */
+.tabs { display: flex; gap: .5rem; }
+.tabs button { width: auto; padding: .4rem 1.2rem; }
+.tabs button[aria-pressed=true] {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--card);
+  font-weight: 600;
+}
+.tabs #reset { margin-left: auto; }
+.tabs #reset.armed {
+  background: #b3261e;
+  border-color: #b3261e;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ---------- Income and outcome lines ---------- */
+/* --n is the number of fields after the first one */
+.item {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 2fr) repeat(var(--n), minmax(0, 1fr)) 5.5rem;
+  gap: .6rem;
+  align-items: center;
+  padding: .4rem 0;
+}
+.head {
+  font-size: .8rem;
+  color: var(--mute);
+  border-top: 1px solid var(--line);
+  margin-top: .5rem;
+  align-items: end;
+}
+/* On wide screens the header names the columns, so labels are only for screen readers */
+.item:not(.head) label span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.item input[type=checkbox] { width: 1.2rem; height: 1.2rem; accent-color: var(--acc); }
+.item.off label:not(.count) { opacity: .45; }
+
+/* ---------- Totals ---------- */
+dl { margin: 0; }
+dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem 0; }
+dd { margin: 0; font-weight: 600; }
+dl div:last-child {
+  border-top: 2px solid var(--acc);
+  color: var(--acc);
+  font-size: 1.3rem;
+  margin-top: .4rem;
+}
+
+/* ---------- Openable sections and API key table ---------- */
+details { margin-top: .5rem; }
+summary { font-weight: 600; }
+details table { margin-top: .5rem; }
+table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+th, td {
+  border: 1px solid var(--line);
+  padding: .35rem .5rem;
+  text-align: left;
+  vertical-align: top;
+}
+th { width: 35%; font-weight: 600; background: var(--bg); }
+
+/* ---------- Project and tool cards ---------- */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: .75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.projects li {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: .9rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--acc);
+  border-radius: 8px;
+}
+.projects p { flex: 1; margin: 0; font-size: .85rem; color: var(--mute); }
+.links { display: flex; flex-wrap: wrap; gap: .4rem; }
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem .7rem;
+  font-size: .85rem;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.links a:hover, .links a:focus-visible { border-color: var(--acc); color: var(--acc); }
+.links svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 44rem) {
+  .line { grid-template-columns: 1fr; }
+  .head { display: none !important; }
+  .item {
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--line);
+    padding: .75rem 0;
+  }
+  .item:not(.head) label span {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  .item .count { flex-direction: row; align-items: center; gap: .5rem; }
+}

@@ -10,6 +10,7 @@ This is an unofficial project, not affiliated with Torn.
 |---|---|
 | `index.html` | Homepage: lists the tools and other projects |
 | `budget.html` | Torn Budget Calculator |
+| `styles.css` | Styles shared by every page |
 
 Keep these names. The pages link to each other with them.
 
@@ -68,7 +69,7 @@ Click **Forget key** to remove the key, especially on a shared computer.
 
 ## Run it on your computer
 
-Download both HTML files into the same folder and open `index.html` in a browser.
+Download `index.html`, `budget.html` and `styles.css` into the same folder and open `index.html` in a browser.
 
 ## Publish it
 
@@ -88,11 +89,44 @@ A published site can be opened by anyone who has its address, even when the repo
 
 ## Add a tool
 
-1. Put the new `.html` file next to `index.html`.
+1. Put the new `.html` file next to `index.html`, with `<link rel="stylesheet" href="styles.css">` in its `<head>`.
 2. In `index.html`, under **Tools**, copy an `<li>…</li>` block and change the name, description and `href`.
 
 ## Add a project
 
 In `index.html`, under **My Other Projects**, copy an `<li>…</li>` block, change the name and description, and set each link's `href`.
 
-The icons available are `#icon-github`, `#icon-tampermonkey` and `#icon-greasyfork`.
+The icons available are `#icon-github` and `#icon-greasyfork`.
+
+### AI Use
+
+This is basicaly made by AI and i know.
+The goal is to make tool for my personnal use without spending absurd amount of time and allowing people using them.
+
+### Author
+
+| | |
+|---|---|
+| GitHub username | `YOUR_GITHUB_USERNAME` |
+| Torn name | `YOUR_TORN_NAME` |
+
+### License
+
+This project is released for **personal and educational use only**.
+
+You are free to:
+
+* Use the project for personal purposes
+* Modify the code
+* Share improvements
+
+Under the following conditions:
+
+1. **No commercial use**
+   This project may **not be sold**, bundled into commercial products, or used for any commercial activity.
+
+2. **Attribution required**
+   If you distribute or modify this project, you must **keep the original source reference** and credit the original author.
+
+3. **Source must remain open**
+   Any modified versions must **keep the source code publicly available**.
