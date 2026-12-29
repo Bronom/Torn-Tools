@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My Torn Tools</title>
+  <meta name="search" content="Homepage listing my Torn City tools, userscripts and other projects.">
+
+  <style>
+    /* ---------- Colors (light, then dark) ---------- */
+    :root {
+      color-scheme: light;
+      --bg: #f2f4f6;
+      --card: #ffffff;
+      --field: #ffffff;
+      --ink: #14181f;
+      --mute: #434c59;
+      --line: #9aa5b3;
+      --acc: #14663f;
+      box-sizing: border-box;
+      padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme=light]) {
+        color-scheme: dark;
+        --bg: #111419;
+        --card: #1d222a;
+        --field: #12161c;
+        --ink: #f2f4f7;
+        --mute: #c0c8d4;
+        --line: #566173;
+        --acc: #62d69c;
+      }
+    }
+    :root[data-theme=dark] {
+      color-scheme: dark;
+      --bg: #111419;
+      --card: #1d222a;
+      --field: #12161c;
+      --ink: #f2f4f7;
+      --mute: #c0c8d4;
+      --line: #566173;
+      --acc: #62d69c;
+    }
+
+    /* ---------- Page layout ---------- */
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    main { max-width: 56rem; margin: auto; padding: 1rem; }
+    h1 { font-size: 1.5rem; margin: .5rem 0; }
+    h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+    h3 { font-size: .95rem; margin: .9rem 0 .3rem; }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+
+    /* ---------- My other projects ---------- */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+      gap: .75rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .projects li {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      padding: .9rem;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--acc);
+      border-radius: 8px;
+    }
+    .projects p { flex: 1; margin: 0; font-size: .85rem; color: var(--mute); }
+    .links { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .3rem .7rem;
+      font-size: .85rem;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+    .links a:hover, .links a:focus-visible { border-color: var(--acc); color: var(--acc); }
+    .links svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
+  </style>
+</head>
+
+<body>
+  <!-- Icons used by the project links -->
+  <svg hidden>
+    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="icon-tampermonkey" viewBox="0 0 24 24"><path d="M5.955.002C3-.071.275 2.386.043 5.335c-.069 3.32-.011 6.646-.03 9.969.06 1.87-.276 3.873.715 5.573 1.083 2.076 3.456 3.288 5.77 3.105 4.003-.011 8.008.022 12.011-.017 2.953-.156 5.478-2.815 5.482-5.772-.007-4.235.023-8.473-.015-12.708C23.82 2.533 21.16.007 18.205.003c-4.083-.005-8.167 0-12.25-.002zm.447 12.683c2.333-.046 4.506 1.805 4.83 4.116.412 2.287-1.056 4.716-3.274 5.411-2.187.783-4.825-.268-5.874-2.341-1.137-2.039-.52-4.827 1.37-6.197a4.896 4.896 0 012.948-.99zm11.245 0c2.333-.046 4.505 1.805 4.829 4.116.413 2.287-1.056 4.716-3.273 5.411-2.188.783-4.825-.268-5.875-2.341-1.136-2.039-.52-4.827 1.37-6.197a4.896 4.896 0 012.949-.99z"/></symbol>
+    <symbol id="icon-greasyfork" viewBox="0 0 24 24"><path d="M5.89 2.227a.28.28 0 0 1 .266.076l5.063 5.062c.54.54.509 1.652-.031 2.192l8.771 8.77c1.356 1.355-.36 3.097-1.73 1.728l-8.772-8.77c-.54.54-1.651.571-2.191.031l-5.063-5.06c-.304-.304.304-.911.608-.608l3.714 3.713L7.59 8.297 3.875 4.582c-.304-.304.304-.911.607-.607l3.715 3.714 1.067-1.066L5.549 2.91c-.228-.228.057-.626.342-.683ZM12 0C5.374 0 0 5.375 0 12s5.374 12 12 12c6.625 0 12-5.375 12-12S18.625 0 12 0Z"/></symbol>
+  </svg>
+
+  <main>
+    <h1>My Torn Tools</h1>
+
+    <!-- ========== Tools on this site ==========
+         To add a tool: put its .html file next to this one,
+         then copy an <li> block and change the name, text and href. -->
+    <section>
+      <h2>Tools</h2>
+      <ul class="projects">
+        <li>
+          <strong>Torn Budget Calculator</strong>
+          <p>Plan your budget, and the cost of reaching a work stat goal.</p>
+          <div class="links">
+            <a href="budget.html">Open</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== My other projects ==========
+         One <li> per project. Change the name and description,
+         replace each "#" with your URL, and delete the links you don't need. -->
+    <section>
+      <h2>My Other Projects</h2>
+      <ul class="projects">
+        <li>
+          <strong>Torn Dashboard</strong>
+          <p>A hardware Torn Dashboard to display info.</p>
+          <div class="links">
+            <a href="https://github.com/Bronom/Torn_Dashboard_Setup" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>Torn Dashboard</a>
+          </div>
+        </li>
+        <li>
+          <strong>Script</strong>
+          <p>My different userscript.</p>
+          <div class="links">
+            <a href="https://greasyfork.org/en/scripts/584603-torn-travel-xanax-reminder" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-greasyfork"/></svg>Travel Xanax Reminder</a>
+            <a href="https://greasyfork.org/en/scripts/601551-torn-travel-timer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-greasyfork"/></svg>Travel Timer</a>
+            <a href="https://greasyfork.org/en/scripts/605381-torn-log-filter" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-greasyfork"/></svg>Log Filter</a>
+            <a href="https://greasyfork.org/en/scripts/613376-christmas-town-finds-merger" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-greasyfork"/></svg>Christmas Town Finds Merger</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
