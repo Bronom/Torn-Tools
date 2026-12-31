@@ -164,6 +164,13 @@ function estimatedStats({ days, trains }) {
    4. Showing the results
    ===================================================== */
 
+// Colors the last total: green when money is left over, red when it costs money.
+// net is what you still have to pay, so below 0 means you make money.
+function colorResult(list, net) {
+  const amount = Math.round(net);
+  list.lastElementChild.className = amount < 0 ? 'gain' : amount > 0 ? 'loss' : '';
+}
+
 const statName = key => [...pri.options].find(option => option.value == key).text;
 const thirdStat = () => STATS.find(([key]) => key != pri.value && key != sec.value)[0];
 
@@ -211,6 +218,7 @@ function showSummary(plan) {
     [net < 0 ? 'Left over' : 'Final cost', money(Math.abs(net))]
   ]);
   sum.children[2].replaceWith(createStatsRow(stats));
+  colorResult(sum, net);
 }
 
 // The quantity shown in the income breakdown (null = none)
@@ -256,12 +264,13 @@ function showPeriod(plan) {
 
   if (isBudget) {
     const short = outcome - income;
-    return showTotals(psum, [
+    showTotals(psum, [
       ['Days counted', oneDecimal(days)],
       ['Income', money(income)],
       ['Outcome', money(outcome)],
       [short > 0 ? 'Short' : 'Left over', money(Math.abs(short))]
     ]);
+    return colorResult(psum, short);
   }
 
   if (wholeGoal && !goalPlan) return showTotals(psum, [['Set a goal to see its total', '']]);
@@ -276,6 +285,7 @@ function showPeriod(plan) {
     ['Income', money(income)],
     [net < 0 ? 'Left over' : 'Final cost', money(Math.abs(net))]
   ]);
+  colorResult(psum, net);
 }
 
 // Save, then refresh every total. Called after any change.

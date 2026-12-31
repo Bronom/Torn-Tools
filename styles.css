@@ -11,6 +11,8 @@
   --mute: #434c59;
   --line: #9aa5b3;
   --acc: #14663f;
+  --gain: #14663f;
+  --loss: #b3261e;
   box-sizing: border-box;
   padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
 }
@@ -24,6 +26,8 @@
     --mute: #c0c8d4;
     --line: #566173;
     --acc: #62d69c;
+    --gain: #62d69c;
+    --loss: #ff8a80;
   }
 }
 :root[data-theme=dark] {
@@ -35,6 +39,8 @@
   --mute: #c0c8d4;
   --line: #566173;
   --acc: #62d69c;
+  --gain: #62d69c;
+  --loss: #ff8a80;
 }
 
 /* ---------- Page layout ---------- */
@@ -158,6 +164,10 @@ dl div:last-child {
   font-size: 1.3rem;
   margin-top: .4rem;
 }
+
+/* ---------- Final result: money left over or cost ---------- */
+dl div.gain, dl div.gain * { color: var(--gain); }
+dl div.loss, dl div.loss * { color: var(--loss); }
 
 /* ---------- Estimated work stats row (in the summary) ---------- */
 .stats { margin: 0; }
