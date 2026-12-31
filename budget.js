@@ -403,6 +403,7 @@ function drawLines() {
 
 // The "Your stat goal" fields
 function drawGoal() {
+  showRecommendation();   // the selected stats may have changed
   goal.replaceChildren(...GOAL_GROUPS.flatMap(([title, fields], index) => {
     const stat = [pri.value, sec.value, thirdStat()][index];   // undefined for "Trains"
     const heading = stat ? title + ': ' + statName(stat) : title;
@@ -437,6 +438,45 @@ function fillPositions() {
   }));
 }
 
+const GAIN_KEYS = { manual_labor: 'man_gain', intelligence: 'int_gain', endurance: 'end_gain' };
+
+// The jobs that give the most in the two selected stats together.
+// The primary stat must be the larger of the two gains.
+function bestJobs() {
+  const jobs = Object.values(companies).flatMap(c =>
+    Object.entries(c.positions || {}).map(([role, details]) => ({
+      company: c.name,
+      role,
+      primary: details[GAIN_KEYS[pri.value]],
+      secondary: details[GAIN_KEYS[sec.value]]
+    })));
+
+  const fitting = jobs.filter(job => job.primary > 0 && job.primary >= job.secondary);
+  fitting.sort((a, b) => b.primary + b.secondary - (a.primary + a.secondary) ||
+    b.primary - a.primary || byName(a.company, b.company) || byName(a.role, b.role));
+
+  const top = fitting[0];
+  return fitting.filter(job => job.primary == top.primary && job.secondary == top.secondary);
+}
+
+// The recommendation under the API key
+function showRecommendation() {
+  if (!companies) return best.replaceChildren('Load your stats to see the recommended job.');
+  if (pri.value == sec.value) return best.replaceChildren('Pick two different stats to see the recommended job.');
+
+  const [job, ...others] = bestJobs();
+  if (!job) return best.replaceChildren('No job found for these stats.');
+
+  const more = others.slice(0, 3).map(other => `${other.company} (${other.role})`).join(', ');
+  const rest = others.length > 3 ? ` and ${others.length - 3} more` : '';
+
+  best.replaceChildren(
+    'Recommended job: ',
+    create('strong', { textContent: `${job.company}, ${job.role}` }),
+    `. Daily gain: ${statName(pri.value)} +${job.primary}, ${statName(sec.value)} +${job.secondary}.`,
+    others.length ? ` Just as good: ${more}${rest}.` : '');
+}
+
 async function loadJobs(key) {
   if (companies) return;
   try {
@@ -451,6 +491,7 @@ async function loadJobs(key) {
       .map(([id, c]) => [id, c.name])
       .sort((a, b) => byName(a[1], b[1])));
     fillPositions();
+    showRecommendation();
 
     // Restore the job picked last time
     try {
