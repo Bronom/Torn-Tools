@@ -12,13 +12,17 @@ const API_KEY = 'torn-api-v1';
 
 // Starting values of the stat goal.
 // cp/tp/dp = primary current, target, daily gain. cs/ts/ds = same for secondary.
-// n = trains bought per day, price = price per train.
-const GOAL_DEFAULTS = { cp: 0, tp: 0, cs: 0, ts: 0, n: 0, price: 500000, dp: 0, ds: 0 };
+// co = current value of the third stat. n = trains bought per day, price = price per train.
+const GOAL_DEFAULTS = { cp: 0, tp: 0, cs: 0, ts: 0, n: 0, price: 500000, dp: 0, ds: 0, co: 0 };
+
+// Work stats: [name in Torn's API, short name]
+const STATS = [['manual_labor', 'MAN'], ['intelligence', 'INT'], ['endurance', 'END']];
 
 // The fields shown in "Your stat goal"
 const GOAL_GROUPS = [
   ['Primary stat', { cp: 'Current', tp: 'Target', dp: 'Daily job gain' }],
   ['Secondary stat', { cs: 'Current', ts: 'Target (optional)', ds: 'Daily job gain' }],
+  ['Third stat', { co: 'Current' }],
   ['Trains', { n: 'Trains you buy per day', price: 'Price per train ($)' }]
 ];
 
@@ -89,6 +93,7 @@ try {
 } catch (e) {}
 
 // Update data saved by older versions
+state.g.co ??= 0;
 state.costs = state.costs || [];
 state.budget = state.budget || { rows: [], costs: [] };
 [state, state.budget].forEach(tab => tab.rows.forEach(line => {
@@ -146,9 +151,45 @@ function planGoal() {
   return { days, trains };
 }
 
+// The work stats you should have once the goal is reached
+function estimatedStats({ days, trains }) {
+  const g = state.g;
+  return {
+    primary: g.cp + trains * 50 + g.dp * days,
+    secondary: g.cs + trains * 25 + g.ds * days
+  };
+}
+
 /* =====================================================
    4. Showing the results
    ===================================================== */
+
+const statName = key => [...pri.options].find(option => option.value == key).text;
+const thirdStat = () => STATS.find(([key]) => key != pri.value && key != sec.value)[0];
+
+let statsOpen = false;   // stays as the user left it while the totals refresh
+
+// One summary row that opens to show all three stats
+function createStatsRow(stats) {
+  const valueOf = key => key == pri.value ? stats.primary : key == sec.value ? stats.secondary : state.g.co;
+  const short = key => STATS.find(stat => stat[0] == key)[1];
+  const line = (tag, label, value, className = '') => {
+    const element = create(tag, { className });
+    element.append(create('span', { textContent: label }), create('b', { textContent: value }));
+    return element;
+  };
+
+  const headline = [pri.value, sec.value].map(key => `${short(key)} : ${wholeNumber(valueOf(key))}`).join(', ');
+  const total = STATS.reduce((sum, [key]) => sum + valueOf(key), 0);
+
+  const details = create('details', { className: 'stats', open: statsOpen });
+  details.ontoggle = () => { statsOpen = details.open; };
+  details.append(
+    line('summary', 'Estimated work stats', headline),
+    ...STATS.map(([key]) => line('p', statName(key), wholeNumber(valueOf(key)))),
+    line('p', 'Total', wholeNumber(total), 'total'));
+  return details;
+}
 
 // "Summary for the whole goal"
 function showSummary(plan) {
@@ -158,15 +199,18 @@ function showSummary(plan) {
   const income = totalIncome(state.rows, plan.days);
   const outcome = totalOutcome(state.costs, plan.days);
   const net = trainCost + outcome - income;
+  const stats = estimatedStats(plan);
 
   showTotals(sum, [
     ['Days to reach goal', wholeNumber(plan.days)],
     ['Trains needed', wholeNumber(plan.trains)],
+    ['Estimated work stats', ''],
     ['Train cost', money(trainCost)],
     ['Outcome over those days', money(outcome)],
     ['Income over those days', money(income)],
     [net < 0 ? 'Left over' : 'Final cost', money(Math.abs(net))]
   ]);
+  sum.children[2].replaceWith(createStatsRow(stats));
 }
 
 // The quantity shown in the income breakdown (null = none)
@@ -360,8 +404,8 @@ function drawLines() {
 // The "Your stat goal" fields
 function drawGoal() {
   goal.replaceChildren(...GOAL_GROUPS.flatMap(([title, fields], index) => {
-    const statSelect = [pri, sec][index];   // undefined for "Trains"
-    const heading = statSelect ? title + ': ' + statSelect.selectedOptions[0].text : title;
+    const stat = [pri.value, sec.value, thirdStat()][index];   // undefined for "Trains"
+    const heading = stat ? title + ': ' + statName(stat) : title;
 
     const row = create('div', { className: 'line' });
     row.append(...Object.entries(fields).map(([key, text]) => createField(state.g, key, text)));
@@ -382,8 +426,11 @@ const rankGains = (position, names) => [
   [names[2], position.end_gain]
 ].sort((a, b) => b[1] - a[1]);
 
+const byName = (a, b) => a.localeCompare(b);
+
 function fillPositions() {
-  const positions = Object.entries(companies[company.value]?.positions || {});
+  const positions = Object.entries(companies[company.value]?.positions || {})
+    .sort(([a], [b]) => byName(a, b));
   fillSelect(position, 'Choose a position', positions.map(([name, details]) => {
     const [main, second] = rankGains(details, ['Man', 'Int', 'End']);
     return [name, `${name} (Main: ${main[0]}, Secondary: ${second[0]})`];
@@ -400,7 +447,9 @@ async function loadJobs(key) {
       return;
     }
     companies = data.companies;
-    fillSelect(company, 'Choose a company type', Object.entries(companies).map(([id, c]) => [id, c.name]));
+    fillSelect(company, 'Choose a company type', Object.entries(companies)
+      .map(([id, c]) => [id, c.name])
+      .sort((a, b) => byName(a[1], b[1])));
     fillPositions();
 
     // Restore the job picked last time
@@ -438,6 +487,7 @@ async function loadStats() {
     }
     state.g.cp = data[pri.value];
     state.g.cs = data[sec.value];
+    state.g.co = Number(data[thirdStat()]) || 0;
     drawGoal();
     update();
     status.textContent = 'Stats loaded.';
