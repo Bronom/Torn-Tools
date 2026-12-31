@@ -444,7 +444,7 @@ function fillPositions() {
     .sort(([a], [b]) => byName(a, b));
   fillSelect(position, 'Choose a position', positions.map(([name, details]) => {
     const [main, second] = rankGains(details, ['Man', 'Int', 'End']);
-    return [name, `${name} (Main: ${main[0]}, Secondary: ${second[0]})`];
+    return [name, `${name} (Primary: ${main[0]}, Secondary: ${second[0]})`];
   }));
 }
 
